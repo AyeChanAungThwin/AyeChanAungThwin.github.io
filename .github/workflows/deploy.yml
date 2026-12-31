@@ -1,0 +1,46 @@
+# TACA says: GitHub Pages deployment for the user site (AyeChanAungThwin.github.io).
+# The live URL 404s because Pages was never enabled/deployed — this workflow publishes the
+# repo root (index.html at top level) from the gh-pages branch and flips Pages to
+# workflow deployment via configure-pages enablement, so no manual settings step is needed.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    # TACA says: gh-pages is the current upload target; main is listed too so the deploy
+    # still fires if the owner re-uploads under the default branch name — either push publishes
+    branches: [gh-pages, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # TACA says: enablement true turns Pages on for the repo via API — the missing switch
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
