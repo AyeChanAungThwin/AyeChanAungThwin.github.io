@@ -53,7 +53,7 @@ AyeChanAungThwin.github.io/
 │                         #   (data-words, data-count, data-level, data-languages,
 │                         #    data-cat, data-birth-year)
 ├── css/
-│   ├── style.css?v=10    # Design tokens (:root), all section styles, RESPONSIVE
+│   ├── style.css?v=12    # Design tokens (:root), all section styles, RESPONSIVE
 │   │                     #   (900/760/480px), reduced-motion, nav-locked
 │   └── sphere.css?v=1    # 3D skills sphere: .skill-sphere, injected .tagcloud,
 │                         #   .is-static reduced-motion fallback
@@ -86,7 +86,7 @@ node -e '<assertions>'                   # tag balance, data-level ladder,
 ```
 
 No lint config, no CI. Cache busting: bump `?v=` on the `<link>` tags in `index.html` whenever a
-stylesheet changes (`style.css?v=10`, `sphere.css?v=1`).
+stylesheet changes (`style.css?v=12`, `sphere.css?v=1`).
 
 ## Editing quick reference
 

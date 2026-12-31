@@ -24,3 +24,6 @@ dist/
 # TACA says: temporary render probes used during verification
 probe-test.html
 *.probe.html
+!.nojekyll
+!.github/
+!.github/**

@@ -7,7 +7,7 @@
   `cd AyeChanAungThwin.github.io && node --check js/index.js && node -e '<assertions>'` — a node one-liner asserting
   invariants (HTML tag balance, `data-level` ladder, `data-words`/`data-languages` JSON parse,
   CSS brace balance) must exit 0; convention prints `BUILD_VERIFY_OK`.
-- Cache busting: bump `?v=` on the `<link>` tags in index.html whenever `css/style.css` (`?v=10`)
+- Cache busting: bump `?v=` on the `<link>` tags in index.html whenever `css/style.css` (`?v=12`)
   or `css/sphere.css` (`?v=1`) changes, or users get stale styles.
 
 ## Architecture

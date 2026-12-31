@@ -40,8 +40,11 @@ body[data-theme="light"] {
 /* ============ RESET ============ */
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
-/* TACA says: anchored sections must stop below the fixed header when jumped to — any screen size */
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); }
+/* TACA says: anchored sections must stop below the fixed header when jumped to — any screen size;
+   overflow-x clip at the ROOT stops Chrome Android's zoom-out-to-fit when any stray decoration
+   (blob, badge, absolutely-positioned tag) is wider than the phone viewport — this was the S25+
+   "must zoom out first" bug; body's hidden alone does not pin the initial containing block */
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); overflow-x: clip; }
 body {
   background: var(--bg);
   color: var(--text);
@@ -1066,6 +1069,12 @@ body.nav-locked { overflow: hidden; }
      for the label spread, so floor the stage at 300px and shrink the type a notch */
   .skill-sphere { min-height: 300px; }
   .skill-sphere .tagcloud { font-size: 14px; }
+  /* TACA says: S25+ / 426px Chrome — the fluid 5vw gutters read as extra padding on the right
+     and made content sit off-centre; clamp them symmetric, let the unbreakable hero name wrap,
+     and let the nowrap portrait badge shrink instead of poking past the right edge */
+  .section, .hero, .contact { padding-left: 1rem; padding-right: 1rem; }
+  .hero__title { overflow-wrap: anywhere; }
+  .portrait-badge { white-space: normal; max-width: 92%; text-align: center; }
 }
 
 /* ============ ACCESSIBILITY ============ */
