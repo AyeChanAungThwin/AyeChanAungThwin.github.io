@@ -1059,6 +1059,13 @@ body.nav-locked { overflow: hidden; }
   .hero__stats { margin-top: 2rem; }
   .work-card, .service-card { padding: 1.35rem; }
   .portrait-badge small { display: none; }
+  /* TACA says: S25+-class phones (~384px) — long bar labels (e.g. "Obfuscation Tools ·
+     UnconfuserEx · String Decryptors") must wrap under their % instead of pushing it out */
+  .skill__head { flex-wrap: wrap; gap: 0.1rem 0.6rem; }
+  /* TACA says: slimmer sphere on small screens — 58vw of a 384px viewport is too short
+     for the label spread, so floor the stage at 300px and shrink the type a notch */
+  .skill-sphere { min-height: 300px; }
+  .skill-sphere .tagcloud { font-size: 14px; }
 }
 
 /* ============ ACCESSIBILITY ============ */

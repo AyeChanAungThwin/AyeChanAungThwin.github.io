@@ -233,7 +233,11 @@
       try { document.execCommand("copy"); } catch (err) { /* TACA says: no-op */ }
       ta.remove();
     };
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", (event) => {
+      // TACA says: the button sits inside the taca-cli work-card anchor (target="_blank") —
+      // swallow the click so pressing Copy never opens the GitHub repo; it must only copy
+      event.preventDefault();
+      event.stopPropagation();
       const src = document.getElementById(btn.dataset.copyTarget);
       const text = src ? src.textContent.trim() : "";
       if (!text) return;
@@ -347,9 +351,12 @@
         "</div>";
       return;
     }
-    // TACA says: demo speeds tuned down one notch so the labels stay readable beside the copy
+    // TACA says: demo speeds tuned down one notch so the labels stay readable beside the copy;
+    // radius scales with the stage so phone screens (S25+ ~384px) never clip edge labels —
+    // TagCloud positions absolutely, so a fixed 220px radius overflows a narrow stage
+    const radius = Math.min(220, Math.max(130, Math.floor(stage.clientWidth * 0.38)));
     TagCloud(stage, items, {
-      radius: 220,
+      radius: radius,
       maxSpeed: "normal",
       initSpeed: "normal",
       direction: 135,
