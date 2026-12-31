@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aye Chan Aung Thwin — Software Engineer</title>
+  <meta name="description" content="Portfolio of Aye Chan Aung Thwin, software engineer — web, mobile, desktop, embedded development and AutoCAD drafting.">
+  <meta name="author" content="Aye Chan Aung Thwin">
+  <meta property="og:title" content="Aye Chan Aung Thwin — Software Engineer">
+  <meta property="og:description" content="Web, mobile, desktop, embedded development and AutoCAD drafting.">
+  <meta property="og:image" content="img/aye-chan-01.png">
+  <!-- TACA says: transparent 1x1 favicon — suppresses any portrait in the tab strip and overrides cached icons -->
+  <link rel="icon" href="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=10">
+  <!-- TACA says: scoped styles for the 3D skills sphere — the About world view -->
+  <link rel="stylesheet" href="css/sphere.css?v=1">
+</head>
+<body>
+  <!-- TACA says: apply the saved theme (or dark by default) before first paint — no wrong-theme flash -->
+  <script>
+    (function () {
+      var theme = "dark";
+      try {
+        if (sessionStorage.getItem("acat-theme") === "light") theme = "light";
+      } catch (err) { theme = "dark"; }
+      document.body.dataset.theme = theme;
+    })();
+  </script>
+
+  <!-- TACA says: ambient animated background (nebula blobs + perspective grid + film grain) -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <span class="blob blob--1"></span>
+    <span class="blob blob--2"></span>
+    <span class="blob blob--3"></span>
+    <div class="noise"></div>
+  </div>
+
+  <!-- TACA says: scroll progress bar -->
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
+
+  <!-- TACA says: custom cursor dot + trailing ring (pointer devices only) -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- TACA says: sticky glass navbar -->
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#home">
+      <span class="brand__mark">ACAT</span>
+      <span class="brand__text">Aye&nbsp;Chan&nbsp;Aung&nbsp;Thwin<span class="brand__dot">.</span></span>
+    </a>
+
+    <nav class="nav" id="primaryNav" aria-label="Primary">
+      <ul class="nav__list">
+        <li><a href="#home" class="nav__link is-active">Home</a></li>
+        <li><a href="#services" class="nav__link">My Service</a></li>
+        <li><a href="#about" class="nav__link">Skills</a></li>
+        <li><a href="#degrees" class="nav__link">Degrees</a></li>
+        <li><a href="#certificates" class="nav__link">Certificates</a></li>
+        <li><a href="#work" class="nav__link">My Work</a></li>
+      </ul>
+    </nav>
+
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">
+      <span class="theme-toggle__icon theme-toggle__icon--moon">🌙</span>
+      <span class="theme-toggle__icon theme-toggle__icon--sun">☀️</span>
+    </button>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primaryNav">
+      <span class="nav-toggle__bar"></span>
+    </button>
+  </header>
+
+  <!-- TACA says: mobile slide-down menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">My Service</a></li>
+      <li><a href="#about">Skills</a></li>
+      <li><a href="#degrees">Degrees</a></li>
+      <li><a href="#certificates">Certificates</a></li>
+      <li><a href="#work">My Work</a></li>
+      <li><a href="mailto:ayechanaungthwin@gmail.com">Say Hello</a></li>
+    </ul>
+  </div>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <div class="hero__inner">
+        <div class="hero__copy reveal">
+          <p class="hero__eyebrow"><span class="status-dot"></span> Available for work</p>
+          <h1 class="hero__title">
+            Hi, I am <strong class="grad-text">Aye&nbsp;Chan</strong>
+            <span class="hero__title-line">I build a software that</span>
+            <span class="hero__title-line hero__title-line--typed"><span class="typewriter" id="typewriter" data-words='["ships products.","scales backends.","feels alive.","runs everywhere.","solves real problems.","simplifies daily tasks.","improves work efficiency.","automates repetitive workflows.","empowers modern businesses.","connects people globally.","transforms complex processes.","creates lasting value.","drives digital innovation.","makes life easier."]'></span><span class="caret" aria-hidden="true"></span></span>
+          </h1>
+          <p class="hero__subtitle">Software Engineer, Male<span class="hero__age" id="ageText" data-birth-year="1995"></span></p>
+          <p class="hero__blurb">
+            From responsive web pages to Arduino boards, I design and build across the whole
+            stack — Spring backends, React frontends, React Native apps, JFX/WPF desktops
+            and AutoCAD drawings.
+          </p>
+          <div class="hero__cta">
+            <a href="#work" class="btn btn--primary">View my work</a>
+            <a href="mailto:ayechanaungthwin@gmail.com" class="btn btn--ghost">Get in touch</a>
+            <a href="https://buymeacoffee.com/ayechanaungthwin" class="btn btn--coffee" target="_blank" rel="noopener">
+              <span class="btn__coffee-icon">☕</span> Buy me a coffee
+            </a>
+          </div>
+          <ul class="hero__stats">
+            <li><span class="stat-num" data-count="23">0</span><span class="stat-label">Portfolios</span></li>
+            <li><span class="stat-num" data-count="10">0</span><span class="stat-label">Languages</span></li>
+            <li><span class="stat-num" data-count="6">0</span><span class="stat-label">Disciplines</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__portrait reveal">
+          <div class="portrait-frame">
+            <div class="portrait-halo"></div>
+            <!-- TACA says: profile video — rounded corners, muted (no audio), no controls, loops forever -->
+            <video class="hero__img hero__video" id="profileVideo"
+                   src="img/profile-video.mp4"
+                   poster="img/aye-chan-01.png"
+                   autoplay
+                   loop
+                   muted
+                   playsinline
+                   preload="auto"
+                   disablepictureinpicture
+                   aria-label="Profile video of Aye Chan"></video>
+          </div>
+          <div class="portrait-badge">
+            <span class="portrait-badge__icon">⚡</span>
+            <div>
+              <strong>Full-stack</strong>
+              <small>Web · Mobile · Desktop · Embedded</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#services" class="scroll-hint" aria-label="Scroll to services">
+        <span class="mouse"><span class="wheel"></span></span>
+        <span class="scroll-hint__text">scroll</span>
+      </a>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section services" id="services">
+      <div class="section__head reveal">
+        <p class="section__kicker">01 — What I do</p>
+        <h2 class="section__title">My <span class="grad-text">Service</span></h2>
+        <p class="section__lead">Six disciplines, one engineer. Everything below is something I have shipped.</p>
+      </div>
+
+      <div class="services__grid">
+        <article class="service-card tilt-card reveal">
+          <span class="service-card__icon">🌐</span>
+          <h3>Web Design &amp; Development</h3>
+          <p>I can create a website using Spring (or) Spring Boot for the backend. For the frontend, use AngularJS (or) React. For Responsive Web Design, I use Bootstrap and CSS-grid.</p>
+          <span class="service-card__tags">Spring · Spring Boot · Angular · React · Bootstrap</span>
+        </article>
+
+        <article class="service-card tilt-card reveal">
+          <span class="service-card__icon">📱</span>
+          <h3>Mobile App Development</h3>
+          <p>I can create native Android and iOS apps using React Native.</p>
+          <span class="service-card__tags">React Native · Android · iOS</span>
+        </article>
+
+        <article class="service-card tilt-card reveal">
+          <span class="service-card__icon">🖥️</span>
+          <h3>Desktop App Development</h3>
+          <p>For desktops, I use JFX or WPF framework to write POS software. Not yet available for animation and special effects in JFX.</p>
+          <span class="service-card__tags">JavaFX · WPF · C# · POS</span>
+        </article>
+
+        <article class="service-card tilt-card reveal">
+          <span class="service-card__icon">🔧</span>
+          <h3>Embedded Development</h3>
+          <p>For embedded development, I write in C++ using Arduino. This development will cost you more because of the stickiness.</p>
+          <span class="service-card__tags">C++ · Arduino · Sensors · LCD</span>
+        </article>
+
+        <article class="service-card tilt-card reveal">
+          <span class="service-card__icon">📐</span>
+          <h3>AutoCAD Drafter</h3>
+          <p>Intersection and Development, Floor plans, Isometric plane, 3D are done using AutoCAD.</p>
+          <span class="service-card__tags">AutoCAD · Floor plans · 3D</span>
+        </article>
+
+        <article class="service-card tilt-card reveal">
+          <span class="service-card__icon">🤖</span>
+          <h3>AI Engineer</h3>
+          <p>I build local-first AI tooling: CLI assistants like taca-cli, automation pipelines wired to LLMs and locally-hosted AI video generation.</p>
+          <span class="service-card__tags">taca-cli · Python · Local LLMs · AI Video</span>
+        </article>
+
+        <article class="service-card service-card--photo tilt-card reveal">
+          <img src="img/my-service-cover.png" alt="Service cover artwork" class="service-card__img">
+          <div class="service-card__overlay">
+            <h3>...and everything in between</h3>
+            <p>3D modelling in Blender, game prototypes and engineering drawings.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT / SKILLS ============ -->
+    <section class="section about" id="about">
+      <div class="section__head reveal">
+        <p class="section__kicker">02 — Skills</p>
+        <h2 class="section__title">Skills &amp; <span class="grad-text">Stack</span></h2>
+        <p class="section__lead">The languages, databases and frameworks I reach for — and what I build with them.</p>
+      </div>
+
+      <div class="about__grid">
+        <div class="about__media reveal">
+                    <!-- TACA says: 3D skills sphere (TagCloud.js, ported from the users 3d-skills build) - the About world view now spins the tech stack; languages come from data-languages -->
+          <div class="skill-sphere" role="img" aria-label="Rotating 3D sphere of languages and technologies" data-languages='["HTML","CSS","JAVASCRIPT","TYPESCRIPT","JAVA","SPRING","SPRINGBOOT","HIBERNATE","C#","C++","PYTHON","GO","DART","KOTLIN","NODEJS","ASSEMBLY","MYSQL","ORACLE","MONGODB","ANGULAR","REACT","REACT NATIVE","BOOTSTRAP","ARDUINO","AUTOCAD"]'></div>
+          <div class="about__media-glow"></div>
+        </div>
+
+        <div class="about__body reveal">
+          <ol class="about__list">
+            <li><strong>Creating responsive web pages:</strong> HTML, CSS, CSS-grid (+ frameworks: Bootstrap and grid).</li>
+            <li><strong>Languages:</strong> Java, C#, C++, JavaScript, TypeScript, Go, Dart, Kotlin, NodeJS, Assembly.</li>
+            <li><strong>Databases:</strong> MySQL, Oracle, MongoDB.</li>
+            <li><strong>Frameworks:</strong> Spring, SpringBoot, Hibernate, Angular, Node, Bootstrap.</li>
+            <li><strong>Local CLI Creation, AI Automation &amp; AI Video Gen:</strong> <a class="about__link" href="https://github.com/AyeChanAungThwin/taca-cli" target="_blank" rel="noopener">taca-cli</a>, Python automation pipelines and locally-hosted AI video generation.</li>
+            <li><strong>Reverse Engineering:</strong> Jailbreaking software (cracking), obfuscation, deobfuscation.</li>
+            <li><strong>Tools:</strong> ConfuserEx (GUI, Deobfuscate, String Decryptor, Switch Killer), UnconfuserEx, IDA SDK and tools. <a class="about__link about__link--btn" href="https://www.mediafire.com/file/5ahwe5s6lxql7y2/Obfuscator.7z/file" target="_blank" rel="noopener" download>Download ↗</a></li>
+          </ol>
+
+          <div class="skills">
+            <div class="skill"><div class="skill__head"><span>HTML · CSS · CSS Grid</span><span>90%</span></div><div class="skill__bar"><span data-level="90"></span></div></div>
+            <div class="skill"><div class="skill__head"><span>Java · Spring · SpringBoot · Hibernate</span><span>85%</span></div><div class="skill__bar"><span data-level="85"></span></div></div>
+            <div class="skill"><div class="skill__head"><span>JavaScript · TypeScript · React</span><span>80%</span></div><div class="skill__bar"><span data-level="80"></span></div></div>
+            <div class="skill"><div class="skill__head"><span>C# · WPF · JFX</span><span>75%</span></div><div class="skill__bar"><span data-level="75"></span></div></div>
+            <div class="skill"><div class="skill__head"><span>C++ · Arduino · Embedded</span><span>70%</span></div><div class="skill__bar"><span data-level="70"></span></div></div>
+            <div class="skill"><div class="skill__head"><span>Local CLI Creation · taca-cli · Python</span><span>65%</span></div><div class="skill__bar"><span data-level="65"></span></div></div>
+            <div class="skill"><div class="skill__head"><span>AI Automation · Local LLM Workflows</span><span>60%</span></div><div class="skill__bar"><span data-level="60"></span></div></div>
+            <div class="skill"><div class="skill__head"><span>Local AI Video Generation</span><span>55%</span></div><div class="skill__bar"><span data-level="55"></span></div></div>
+            <div class="skill"><div class="skill__head"><span>Reverse Engineering · ConfuserEx · Deobfuscation</span><span>50%</span></div><div class="skill__bar"><span data-level="50"></span></div></div>
+            <div class="skill"><div class="skill__head"><span>IDA SDK · IDA Tools · Binary Analysis</span><span>48%</span></div><div class="skill__bar"><span data-level="48"></span></div></div>
+            <div class="skill"><div class="skill__head"><span>Obfuscation Tools · UnconfuserEx · String Decryptors</span><span>46%</span></div><div class="skill__bar"><span data-level="46"></span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DEGREES ============ -->
+    <section class="section degrees" id="degrees">
+      <div class="section__head reveal">
+        <p class="section__kicker">03 — Education</p>
+        <h2 class="section__title">My <span class="grad-text">Degrees</span></h2>
+        <p class="section__lead">Academic background — and the projects that came with it.</p>
+      </div>
+
+      <div class="degrees__grid">
+        <article class="degree-card reveal">
+          <span class="degree-card__icon">🎓</span>
+          <div class="degree-card__body">
+            <span class="degree-card__type">Bachelor's Degree</span>
+            <h3>Bachelor of Electronics Engineering (B.E. EC)</h3>
+            <ul class="degree-card__list">
+              <li>Completed hardware projects including the design and implementation of an intercom system, a digital clock with alarm functionality, and a metal detector.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="degree-card reveal">
+          <span class="degree-card__icon">☕</span>
+          <div class="degree-card__body">
+            <span class="degree-card__type">Professional Diploma · India</span>
+            <h3>Professional Diploma in Java (ICTTI / IMCEITS — India)</h3>
+            <ul class="degree-card__list">
+              <li>Awarded <strong>First Prize</strong> for Best Web Project in Management Information Systems for a Meditation Centre, serving as Team Lead.</li>
+              <li>Led the development of an Android game, <strong>Ninja Assassin</strong>, during the Android development course.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="degree-card reveal">
+          <span class="degree-card__icon">📖</span>
+          <div class="degree-card__body">
+            <span class="degree-card__type">Diploma · Thailand</span>
+            <h3>Diploma in English for Teacher (Mahachulalongkornrajavidyalaya University — Thailand)</h3>
+            <ul class="degree-card__list">
+              <li>Completed diploma in English.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ CERTIFICATES ============ -->
+    <section class="section certs" id="certificates">
+      <div class="section__head reveal">
+        <p class="section__kicker">04 — Certificates &amp; Recognitions</p>
+        <h2 class="section__title">Certificates &amp; <span class="grad-text">Recognitions</span></h2>
+        <p class="section__lead">Formal training, community appreciation and verified skills collected along the way.</p>
+      </div>
+
+      <div class="certs__grid">
+        <article class="cert-card reveal" data-year="2013">
+          <span class="cert-card__icon">⚡</span>
+          <div class="cert-card__body">
+            <span class="cert-card__type">Certificate</span>
+            <h3>Certificate of RLC Circuit</h3>
+            <p>Electronics fundamentals · Dec 2013</p>
+          </div>
+        </article>
+
+        <article class="cert-card reveal" data-year="2014">
+          <span class="cert-card__icon">🎖️</span>
+          <div class="cert-card__body">
+            <span class="cert-card__type">Appreciation</span>
+            <h3>Subtitling Programming — Certificate of Appreciation</h3>
+            <p>BarCamp · Jun 2014</p>
+          </div>
+        </article>
+
+        <article class="cert-card reveal" data-year="2015">
+          <span class="cert-card__icon">🎖️</span>
+          <div class="cert-card__body">
+            <span class="cert-card__type">Appreciation</span>
+            <h3>Android Programming — Certificate of Appreciation</h3>
+            <p>BarCamp · Jan 2015</p>
+          </div>
+        </article>
+
+        <article class="cert-card reveal" data-year="2017">
+          <span class="cert-card__icon">🤖</span>
+          <div class="cert-card__body">
+            <span class="cert-card__type">Certificate</span>
+            <h3>Professional Android Certificate</h3>
+            <p>ICTTI / IMCEITS · Sept 2017</p>
+          </div>
+        </article>
+
+        <article class="cert-card reveal" data-year="2018">
+          <span class="cert-card__icon">📐</span>
+          <div class="cert-card__body">
+            <span class="cert-card__type">Certificate</span>
+            <h3>AutoCAD Drafter Certificate</h3>
+            <p>Drafting &amp; CAD · Dec 2018</p>
+          </div>
+        </article>
+
+        <a class="cert-card cert-card--link reveal" data-year="C1" href="https://cert.efset.org/en/bUGBkC" target="_blank" rel="noopener">
+          <span class="cert-card__icon">🇬🇧</span>
+          <div class="cert-card__body">
+            <span class="cert-card__type">C1 Advanced</span>
+            <h3>EF SET English Certificate</h3>
+            <p>EF SET · C1 level</p>
+            <span class="cert-card__link">View certificate ↗</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section class="section work" id="work">
+      <div class="section__head reveal">
+        <p class="section__kicker">05 — Portfolio</p>
+        <h2 class="section__title">My <span class="grad-text">Work</span></h2>
+        <p class="section__lead">A selection of my multiple range of work — click any card to open it.</p>
+      </div>
+
+      <div class="work__filters" id="workFilters">
+        <button class="chip is-active" data-filter="all">All</button>
+        <button class="chip" data-filter="web">Web</button>
+        <button class="chip" data-filter="desktop">Desktop</button>
+        <button class="chip" data-filter="mobile">Mobile</button>
+        <button class="chip" data-filter="embedded">Embedded</button>
+        <button class="chip" data-filter="design">Design &amp; 3D</button>
+        <button class="chip" data-filter="ai">AI</button>
+        <button class="chip" data-filter="backend">Backend</button>
+      </div>
+
+      <div class="work__grid" id="workGrid">
+        <a href="https://github.com/AyeChanAungThwin/taca-cli" class="work-card reveal" data-cat="ai backend" target="_blank" rel="noopener">
+          <div class="work-card__top"><span class="work-card__cat">AI · CLI Tool</span><span class="work-card__arrow">↗</span></div>
+          <h3 class="work-card__title">taca-cli</h3>
+          <p class="work-card__desc">Command-line installer. Copy the one-liner below for Linux / macOS.</p>
+          <code class="work-card__code" id="acatCmd">curl -fsSL https://raw.githubusercontent.com/AyeChanAungThwin/taca-cli/main/install.sh | bash</code>
+          <button class="copy-btn" type="button" data-copy-target="acatCmd">Copy command for Lin/Mac</button>
+        </a>
+        <a href="https://ayechanaungthwin.github.io/auto-enter-clicker-for-pcs/" class="work-card reveal" data-cat="web desktop" target="_blank" rel="noopener">
+          <div class="work-card__top"><span class="work-card__cat">Automation</span><span class="work-card__arrow">↗</span></div>
+          <h3 class="work-card__title">Auto Enter Clicker for PCs</h3>
+          <p class="work-card__desc">Desktop automation tool that presses Enter for you — set the interval and go hands-free.</p>
+          <span class="work-card__stack">Desktop · Automation</span>
+        </a>
+        <a href="https://ayechanaungthwin.github.io/monthly-spender/" class="work-card reveal" data-cat="web" target="_blank" rel="noopener">
+          <div class="work-card__top"><span class="work-card__cat">Web App</span><span class="work-card__arrow">↗</span></div>
+          <h3 class="work-card__title">Monthly Spender</h3>
+          <p class="work-card__desc">Expense tracking web app that keeps a month's spending honest and visible.</p>
+          <span class="work-card__stack">Responsive · Finance</span>
+        </a>
+        <a href="https://ayechanaungthwin.github.io/g-shock" class="work-card reveal" data-cat="web design" target="_blank" rel="noopener">
+          <div class="work-card__top"><span class="work-card__cat">Web App</span><span class="work-card__arrow">↗</span></div>
+          <h3 class="work-card__title">G-Shock Model GBA 900</h3>
+          <p class="work-card__desc">Responsive product page for the GBA 900 — bold watch-brand style layout.</p>
+          <span class="work-card__stack">Responsive · Product</span>
+        </a>
+        <a href="https://ayechanaungthwin.github.io/prompt-pay-qr-code-generator/" class="work-card reveal" data-cat="web" target="_blank" rel="noopener">
+          <div class="work-card__top"><span class="work-card__cat">Web Tool</span><span class="work-card__arrow">↗</span></div>
+          <h3 class="work-card__title">Thai PromptPay QR Code Generator</h3>
+          <p class="work-card__desc">Generates PromptPay QR codes for Thai mobile numbers and national ID.</p>
+          <span class="work-card__stack">QR · Utility</span>
+        </a>
+        <a href="https://ayechanaungthwin.github.io/time-converter/" class="work-card reveal" data-cat="web" target="_blank" rel="noopener">
+          <div class="work-card__top"><span class="work-card__cat">Web App</span><span class="work-card__arrow">↗</span></div>
+          <h3 class="work-card__title">Time Converter</h3>
+          <p class="work-card__desc">Responsive converter for time zones — built for quick, repeated use.</p>
+          <span class="work-card__stack">Responsive · Utility</span>
+        </a>
+        <a href="https://ayechanaungthwin.github.io/lambda-calculus-with-js/" class="work-card reveal" data-cat="web" target="_blank" rel="noopener">
+          <div class="work-card__top"><span class="work-card__cat">Learning</span><span class="work-card__arrow">↗</span></div>
+          <h3 class="work-card__title">Lambda Calculus with JavaScript</h3>
+          <p class="work-card__desc">Interactive learning app that teaches lambda calculus through JavaScript.</p>
+          <span class="work-card__stack">Interactive · CS Theory</span>
+        </a>
+        <a href="https://github.com/AyeChanAungThwin/Automatic-Water-Level-Controller/" class="work-card reveal" data-cat="embedded" target="_blank" rel="noopener">
+          <div class="work-card__top"><span class="work-card__cat">Embedded</span><span class="work-card__arrow">↗</span></div>
+          <h3 class="work-card__title">Water Level Controller</h3>
+          <p class="work-card__desc">Automatic water-level controller written for Arduino hardware.</p>
+          <span class="work-card__stack">Arduino · C++</span>
+        </a>
+        <a href="https://github.com/AyeChanAungThwin/MyCustom1602LCDAnimations/tree/libraries" class="work-card reveal" data-cat="embedded" target="_blank" rel="noopener">
+          <div class="work-card__top"><span class="work-card__cat">Embedded</span><span class="work-card__arrow">↗</span></div>
+          <h3 class="work-card__title">1602 LCD Animation</h3>
+          <p class="work-card__desc">Custom Arduino library that animates characters on a 1602 LCD.</p>
+          <span class="work-card__stack">Arduino · Library</span>
+        </a>
+        <a href="https://github.com/AyeChanAungThwin/ChatApp" class="work-card reveal" data-cat="desktop" target="_blank" rel="noopener">
+          <div class="work-card__top"><span class="work-card__cat">JFX App</span><span class="work-card__arrow">↗</span></div>
+          <h3 class="work-card__title">ChatApp (Client/Server)</h3>
+          <p class="work-card__desc">Client–server chat built in JavaFX with sockets.</p>
+          <span class="work-card__stack">JavaFX · Sockets</span>
+        </a>
+        <a href="https://github.com/AyeChanAungThwin/ReusableAPI" class="work-card reveal" data-cat="backend" target="_blank" rel="noopener">
+          <div class="work-card__top"><span class="work-card__cat">Sample</span><span class="work-card__arrow">↗</span></div>
+          <h3 class="work-card__title">Reusable API for filtering</h3>
+          <p class="work-card__desc">A sample project demonstrating SOLID principles through a reusable filtering API.</p>
+          <span class="work-card__stack">SOLID · API Design</span>
+        </a>
+        <a href="https://github.com/AyeChanAungThwin/JavaFxMyanmarUnicodeFixer" class="work-card reveal" data-cat="desktop" target="_blank" rel="noopener">
+          <div class="work-card__top"><span class="work-card__cat">JFX App</span><span class="work-card__arrow">↗</span></div>
+          <h3 class="work-card__title">Unicode Fixer</h3>
+          <p class="work-card__desc">JavaFX tool that repairs garbled Myanmar (Zawgyi/Unicode) text.</p>
+          <span class="work-card__stack">JavaFX · Myanmar</span>
+        </a>
+        <a href="https://github.com/AyeChanAungThwin/CSharpLocalization" class="work-card reveal" data-cat="desktop" target="_blank" rel="noopener">
+          <div class="work-card__top"><span class="work-card__cat">WPF App</span><span class="work-card__arrow">↗</span></div>
+          <h3 class="work-card__title">Localization in WPF C# .NET</h3>
+          <p class="work-card__desc">Localizing a WPF application in C# — resource files, cultures, runtime swap.</p>
+          <span class="work-card__stack">WPF · C# · .NET</span>
+        </a>
+        <a href="https://github.com/AyeChanAungThwin/SimpleCalculatorUsingJFX" class="work-card reveal" data-cat="desktop" target="_blank" rel="noopener">
+          <div class="work-card__top"><span class="work-card__cat">JFX App</span><span class="work-card__arrow">↗</span></div>
+          <h3 class="work-card__title">Calculator</h3>
+          <p class="work-card__desc">A simple calculator built with JavaFX.</p>
+          <span class="work-card__stack">JavaFX · UI</span>
+        </a>
+        <a href="https://github.com/AyeChanAungThwin/2HibernateOneToOneRs" class="work-card reveal" data-cat="backend" target="_blank" rel="noopener">
+          <div class="work-card__top"><span class="work-card__cat">Framework</span><span class="work-card__arrow">↗</span></div>
+          <h3 class="work-card__title">Hibernate Sample</h3>
+          <p class="work-card__desc">One-to-one relationship mapping sample with Hibernate.</p>
+          <span class="work-card__stack">Hibernate · Java</span>
+        </a>
+        <a href="https://github.com/AyeChanAungThwin/FirebaseRealtimeBackendDataBindingAndroidMvvm" class="work-card reveal" data-cat="mobile" target="_blank" rel="noopener">
+          <div class="work-card__top"><span class="work-card__cat">Mobile</span><span class="work-card__arrow">↗</span></div>
+          <h3 class="work-card__title">Android MVVM Firebase Sample</h3>
+          <p class="work-card__desc">Realtime Firebase data binding on Android with the MVVM pattern.</p>
+          <span class="work-card__stack">Android · MVVM · Firebase</span>
+        </a>
+        <a href="https://www.youtube.com/watch?v=WvwKZNfMrqI&amp;ab_channel=DraculaOppa" class="work-card reveal" data-cat="design" target="_blank" rel="noopener">
+          <div class="work-card__top"><span class="work-card__cat">Blender</span><span class="work-card__arrow">↗</span></div>
+          <h3 class="work-card__title">3D Myanmar Archer</h3>
+          <p class="work-card__desc">A Myanmar archer modelled and rendered in Blender — watch on YouTube.</p>
+          <span class="work-card__stack">Blender · 3D</span>
+        </a>
+        <a href="https://www.youtube.com/watch?v=9JrXZOnTy7w" class="work-card reveal" data-cat="design" target="_blank" rel="noopener">
+          <div class="work-card__top"><span class="work-card__cat">Blender</span><span class="work-card__arrow">↗</span></div>
+          <h3 class="work-card__title">3D Shan Girl</h3>
+          <p class="work-card__desc">A Shan girl character modelled in Blender — watch on YouTube.</p>
+          <span class="work-card__stack">Blender · 3D</span>
+        </a>
+        <a href="https://www.youtube.com/watch?v=rFKV7OIC8gM" class="work-card reveal" data-cat="design" target="_blank" rel="noopener">
+          <div class="work-card__top"><span class="work-card__cat">Game Dev</span><span class="work-card__arrow">↗</span></div>
+          <h3 class="work-card__title">3D model into game</h3>
+          <p class="work-card__desc">Taking a Blender model into a game engine — watch on YouTube.</p>
+          <span class="work-card__stack">Game Dev · Pipeline</span>
+        </a>
+        <a href="https://www.mediafire.com/file/0cscmff27e32s8o/EngineeringDrawingACAT.pdf/file" class="work-card reveal" data-cat="design" target="_blank" rel="noopener">
+          <div class="work-card__top"><span class="work-card__cat">AutoCAD</span><span class="work-card__arrow">↗</span></div>
+          <h3 class="work-card__title">AutoCAD Drafter</h3>
+          <p class="work-card__desc">Portfolio as PDF — intersection &amp; development, floor plans, isometric planes, 3D.</p>
+          <span class="work-card__stack">AutoCAD · Drawing</span>
+        </a>
+        <a href="https://www.facebook.com/story.php?story_fbid=219551080879532&amp;id=100084739234418&amp;rdid=x1YdcouSUBqH5t8K" class="work-card reveal" data-cat="embedded" target="_blank" rel="noopener">
+          <div class="work-card__top"><span class="work-card__cat">Embedded</span><span class="work-card__arrow">↗</span></div>
+          <h3 class="work-card__title">Smartcard door lock</h3>
+          <p class="work-card__desc">RFID smartcard door lock project — demo video on Facebook.</p>
+          <span class="work-card__stack">RFID · Arduino</span>
+        </a>
+      </div>
+      <p class="work__empty" id="workEmpty" hidden>Nothing in this category yet — check back soon.</p>
+    </section>
+
+    <!-- ============ CONTACT / FOOTER ============ -->
+    <section class="contact" id="contact">
+      <div class="contact__card reveal">
+        <p class="section__kicker">06 — Contact</p>
+        <h2 class="contact__title">Let's build <span class="grad-text">something</span>.</h2>
+        <p class="contact__lead">Open to freelance work, collaborations and full-time roles. The inbox is always open.</p>
+        <a class="btn btn--primary btn--lg" href="mailto:ayechanaungthwin@gmail.com">ayechanaungthwin@gmail.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__brand">Aye Chan Aung Thwin<span class="grad-text">.</span> — Software Engineer</p>
+    <ul class="social-list">
+      <li><a href="https://github.com/AyeChanAungThwin" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3z"/></svg>
+      </a></li>
+      <li><a href="https://www.facebook.com/profile.php?id=100084739234418&amp;mibextid=ZbWKwL" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.7 4.53-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.49h-2.79V24C19.61 23.09 24 18.1 24 12.07z"/></svg>
+      </a></li>
+      <li><a href="https://ayechanaungthwin.medium.com/" target="_blank" rel="noopener" aria-label="Medium">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13.54 12A6.8 6.8 0 1 1 0 12a6.8 6.8 0 0 1 13.54 0zm7.42 0c0 3.54-1.51 6.42-3.38 6.42S14.2 15.54 14.2 12s1.51-6.42 3.38-6.42S20.96 8.46 20.96 12zM24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>
+      </a></li>
+    </ul>
+    <a class="footer__top" href="#home" aria-label="Back to top">↑</a>
+    <p class="footer__copy">© <span id="year"></span> Aye Chan Aung Thwin. All rights reserved.</p>
+  </footer>
+
+      <!-- TACA says: TagCloud.js drives the 3D skills sphere in About (from the users 3d-skills build) -->
+    <script src="https://cdn.jsdelivr.net/npm/TagCloud@2.2.0/dist/TagCloud.min.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>

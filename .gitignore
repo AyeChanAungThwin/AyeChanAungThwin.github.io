@@ -1,0 +1,26 @@
+# TACA says: OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# TACA says: editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# TACA says: env & logs
+.env
+.env.*
+*.log
+npm-debug.log*
+
+# TACA says: dependency & build caches
+node_modules/
+.cache/
+dist/
+.parcel-cache/
+
+# TACA says: temporary render probes used during verification
+probe-test.html
+*.probe.html

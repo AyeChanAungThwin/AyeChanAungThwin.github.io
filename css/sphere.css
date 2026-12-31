@@ -1,0 +1,42 @@
+/* TACA says: 3D skills sphere (TagCloud.js) — ported from the user's 3d-skills build;
+   demo's black page/orange Bebas-Neue styling replaced by ACAT surface tokens so the
+   sphere reads as the same world-view the robot diorama used to occupy */
+
+.skill-sphere {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: clamp(320px, 58vw, 480px);
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(1000px 500px at 50% 0%, rgba(124, 108, 255, 0.14), transparent 60%),
+    radial-gradient(800px 400px at 50% 100%, rgba(34, 211, 238, 0.08), transparent 60%),
+    #05060a;
+}
+
+/* TACA says: the library injects div.tagcloud with absolutely-positioned items —
+   size/colour it here; hover accent mirrors the demo's per-item hover colour change */
+.skill-sphere .tagcloud {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  font-size: clamp(15px, 2.2vw, 19px);
+  color: var(--accent-2);
+}
+.skill-sphere .tagcloud--item { transition: color 0.25s ease; }
+.skill-sphere .tagcloud--item:hover { color: var(--accent); }
+
+/* TACA says: reduced-motion path built by initSkillSphere — static inline word cloud
+   instead of the JS-driven rotation */
+.skill-sphere.is-static .tagcloud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem 0.9rem;
+  max-width: 86%;
+}
+.skill-sphere.is-static .tagcloud--item { position: static !important; }
